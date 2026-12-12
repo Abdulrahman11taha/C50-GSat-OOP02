@@ -4,6 +4,224 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSat_OOP02
 {
+    public struct DeliveryAddress
+    {
+        public string City;
+        public string Street;
+        public int BuildingNumber;
+
+        public DeliveryAddress(string city, string street, int buildingNumber)
+        {
+            City = city;
+            Street = street;
+            BuildingNumber = buildingNumber;
+        }
+
+        public string GetFullAddress()
+        {
+            return $"{BuildingNumber} {Street}, {City}";
+        }
+    }
+
+    #region P02 Q1 Shipment_Class 
+
+   
+    public class Shipment
+    {
+        private string _trackingCode;
+        private string _description;
+        private decimal _weight;
+        private decimal _deliveryFee;
+
+        public string TrackingCode
+        {
+            get { return _trackingCode; }
+            private set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    _trackingCode = value;
+                }
+            }
+        }
+
+        public string Description
+        {
+            get { return _description; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    _description = value;
+                }
+            }
+        }
+
+        public decimal Weight
+        {
+            get { return _weight; }
+            set
+            {
+                if (value > 0)
+                {
+                    _weight = value;
+                }
+            }
+        }
+
+        public decimal DeliveryFee
+        {
+            get { return _deliveryFee; }
+            private set
+            {
+                if (value > 0)
+                {
+                    _deliveryFee = value;
+                }
+            }
+        }
+
+        public DeliveryAddress Destination { get; set; }
+
+        public virtual decimal EstimatedCost
+        {
+            get { return DeliveryFee + (Weight * 5); }
+        }
+
+        public Shipment(string trackingCode)
+        {
+            _trackingCode = "DEFAULT-000";
+            _description = "Unknown";
+            _weight = 1;
+            _deliveryFee = 50;
+            Destination = new DeliveryAddress("Unknown", "Unknown", 0);
+
+            TrackingCode = trackingCode;
+        }
+
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+            : this(trackingCode)
+        {
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
+        }
+
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        public virtual void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code  : {TrackingCode}");
+            Console.WriteLine($"Description    : {Description}");
+            Console.WriteLine($"Weight         : {Weight} KG");
+            Console.WriteLine($"Delivery Fee   : {DeliveryFee} EGP");
+            Console.WriteLine($"Estimated Cost : {EstimatedCost} EGP");
+        }
+    }
+
+    #endregion
+
+
+
+    public class DeliveryCenter
+    {
+        private Shipment[] _shipments;
+        private int _count;
+
+        public string CenterName { get; set; }
+
+        public DeliveryCenter(string centerName, int capacity = 20)
+        {
+            CenterName = centerName;
+            _shipments = new Shipment[capacity];
+            _count = 0;
+        }
+
+        public Shipment this[int index]
+        {
+            get
+            {
+                if (_shipments != null && index >= 0 && index < _count)
+                {
+                    return _shipments[index];
+                }
+                return null;
+            }
+            set
+            {
+                if (_shipments != null && index >= 0 && index < _count)
+                {
+                    _shipments[index] = value;
+                }
+            }
+        }
+
+        public Shipment this[string trackingCode]
+        {
+            get
+            {
+                if (_shipments != null)
+                {
+                    for (int i = 0; i < _count; i++)
+                    {
+                        if (_shipments[i].TrackingCode == trackingCode)
+                        {
+                            return _shipments[i];
+                        }
+                    }
+                }
+                return null;
+            }
+        }
+
+        public bool AddShipment(Shipment shipment)
+        {
+            if (_count < _shipments.Length)
+            {
+                _shipments[_count] = shipment;
+                _count++;
+                return true;
+            }
+            return false;
+        }
+
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < _count; i++)
+            {
+                if (_shipments[i].TrackingCode == trackingCode)
+                {
+                    for (int j = i; j < _count - 1; j++)
+                    {
+                        _shipments[j] = _shipments[j + 1];
+                    }
+                    _shipments[_count - 1] = null;
+                    _count--;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void PrintAllShipments()
+        {
+            Console.WriteLine("==========================================");
+            Console.WriteLine($"Delivery Center: {CenterName}");
+            Console.WriteLine("==========================================");
+            for (int i = 0; i < _count; i++)
+            {
+                _shipments[i].PrintShipment();
+                Console.WriteLine("==========================================");
+            }
+        }
+    }
     internal class Program
     {
         static void Main(string[] args)
