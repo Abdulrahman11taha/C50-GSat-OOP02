@@ -129,7 +129,7 @@ namespace C50_GSat_OOP02
     #endregion
 
 
-
+    #region P02 Q3  DeliveryCenter_Class
     public class DeliveryCenter
     {
         private Shipment[] _shipments;
@@ -222,6 +222,8 @@ namespace C50_GSat_OOP02
             }
         }
     }
+
+    #endregion
 
     #region P02 Q2  Create Three Shipment Types
     //StandardShipment
@@ -335,6 +337,10 @@ namespace C50_GSat_OOP02
         }
     }
     #endregion
+
+    
+
+   
     internal class Program
     {
         static void Main(string[] args)
