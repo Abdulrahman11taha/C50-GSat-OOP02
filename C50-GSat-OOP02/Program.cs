@@ -222,6 +222,119 @@ namespace C50_GSat_OOP02
             }
         }
     }
+
+    #region P02 Q2  Create Three Shipment Types
+    //StandardShipment
+    public class StandardShipment : Shipment
+    {
+        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("Standard Shipment");
+            base.PrintShipment();
+        }
+    }
+    //ExpressShipment
+    public class ExpressShipment : Shipment
+    {
+        private decimal _extraFee;
+
+        public decimal ExtraFee
+        {
+            get { return _extraFee; }
+            set
+            {
+                if (value >= 0)
+                {
+                    _extraFee = value;
+                }
+            }
+        }
+
+        public override decimal EstimatedCost
+        {
+            get { return base.EstimatedCost + ExtraFee; }
+        }
+
+        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            ExtraFee = extraFee;
+        }
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("Express Shipment");
+            Console.WriteLine($"Tracking Code  : {TrackingCode}");
+            Console.WriteLine($"Description    : {Description}");
+            Console.WriteLine($"Weight         : {Weight} KG");
+            Console.WriteLine($"Delivery Fee   : {DeliveryFee} EGP");
+            Console.WriteLine($"Extra Fee      : {ExtraFee} EGP");
+            Console.WriteLine($"Estimated Cost : {EstimatedCost} EGP");
+        }
+    }
+
+    //InternationalShipment
+
+    public class InternationalShipment : Shipment
+    {
+        private string _destinationCountry;
+        private decimal _customsFee;
+
+        public string DestinationCountry
+        {
+            get { return _destinationCountry; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    _destinationCountry = value;
+                }
+            }
+        }
+
+        public decimal CustomsFee
+        {
+            get { return _customsFee; }
+            set
+            {
+                if (value >= 0)
+                {
+                    _customsFee = value;
+                }
+            }
+        }
+
+        public override decimal EstimatedCost
+        {
+            get { return base.EstimatedCost + CustomsFee; }
+        }
+
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, string destinationCountry, decimal customsFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            _destinationCountry = "Unknown";
+            DestinationCountry = destinationCountry;
+            CustomsFee = customsFee;
+        }
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("International Shipment");
+            Console.WriteLine($"Tracking Code       : {TrackingCode}");
+            Console.WriteLine($"Description         : {Description}");
+            Console.WriteLine($"Weight              : {Weight} KG");
+            Console.WriteLine($"Delivery Fee        : {DeliveryFee} EGP");
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
+            Console.WriteLine($"Customs Fee         : {CustomsFee} EGP");
+            Console.WriteLine($"Estimated Cost      : {EstimatedCost} EGP");
+        }
+    }
+    #endregion
     internal class Program
     {
         static void Main(string[] args)
