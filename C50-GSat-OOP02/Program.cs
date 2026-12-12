@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Diagnostics.Metrics;
+using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSat_OOP02
@@ -25,7 +26,7 @@ namespace C50_GSat_OOP02
 
     #region P02 Q1 Shipment_Class 
 
-   
+
     public class Shipment
     {
         private string _trackingCode;
@@ -338,9 +339,9 @@ namespace C50_GSat_OOP02
     }
     #endregion
 
-    
 
-   
+
+
     internal class Program
     {
         static void Main(string[] args)
@@ -365,6 +366,137 @@ namespace C50_GSat_OOP02
             //2.Easy Maintenance
             //3.Clean & Scalable
             #endregion
-        }
+
+            #region P02 Q5
+            // Build a Console Application that performs the following: 
+            //1.Create a DeliveryCenter. 
+            //2.Read the center name from the user. 
+            //3.Create one StandardShipment. 
+            //4.Create one ExpressShipment. 
+            //5.Create one InternationalShipment. 
+            //6.Read all shipment data from the user. 
+            //7.Add the shipments to the delivery center. 
+            //8.Print all shipments. 
+            //9.Search for a shipment using the existing tracking code indexer.
+            //10.Remove one shipment using its tracking code.
+            //11.Print the remaining shipments.
+            Console.WriteLine("Enter Delivery Center Name:");
+            string centerName = Console.ReadLine();
+            DeliveryCenter center = new DeliveryCenter(centerName);
+
+            Console.WriteLine("\n--- Enter Standard Shipment Data ---");
+            Console.Write("Tracking Code: ");
+            string stdCode = Console.ReadLine();
+            Console.Write("Description: ");
+            string stdDesc = Console.ReadLine();
+            Console.Write("Weight: ");
+            decimal stdWeight = decimal.Parse(Console.ReadLine());
+            Console.Write("Delivery Fee: ");
+            decimal stdFee = decimal.Parse(Console.ReadLine());
+            Console.Write("City: ");
+            string stdCity = Console.ReadLine();
+            Console.Write("Street: ");
+            string stdStreet = Console.ReadLine();
+            Console.Write("Building Number: ");
+            int stdBuilding = int.Parse(Console.ReadLine());
+
+            StandardShipment stdShipment = new StandardShipment(
+                stdCode, stdDesc, stdWeight, stdFee,
+                new DeliveryAddress(stdCity, stdStreet, stdBuilding)
+            );
+
+            Console.WriteLine("\n--- Enter Express Shipment Data ---");
+            Console.Write("Tracking Code: ");
+            string expCode = Console.ReadLine();
+            Console.Write("Description: ");
+            string expDesc = Console.ReadLine();
+            Console.Write("Weight: ");
+            decimal expWeight = decimal.Parse(Console.ReadLine());
+            Console.Write("Delivery Fee: ");
+            decimal expFee = decimal.Parse(Console.ReadLine());
+            Console.Write("Extra Fee: ");
+            decimal expExtraFee = decimal.Parse(Console.ReadLine());
+            Console.Write("City: ");
+            string expCity = Console.ReadLine();
+            Console.Write("Street: ");
+            string expStreet = Console.ReadLine();
+            Console.Write("Building Number: ");
+            int expBuilding = int.Parse(Console.ReadLine());
+
+            ExpressShipment expShipment = new ExpressShipment(
+                expCode, expDesc, expWeight, expFee,
+                new DeliveryAddress(expCity, expStreet, expBuilding),
+                expExtraFee
+            );
+
+            Console.WriteLine("\n--- Enter International Shipment Data ---");
+            Console.Write("Tracking Code: ");
+            string intCode = Console.ReadLine();
+            Console.Write("Description: ");
+            string intDesc = Console.ReadLine();
+            Console.Write("Weight: ");
+            decimal intWeight = decimal.Parse(Console.ReadLine());
+            Console.Write("Delivery Fee: ");
+            decimal intFee = decimal.Parse(Console.ReadLine());
+            Console.Write("Destination Country: ");
+            string intCountry = Console.ReadLine();
+            Console.Write("Customs Fee: ");
+            decimal intCustomsFee = decimal.Parse(Console.ReadLine());
+            Console.Write("City: ");
+            string intCity = Console.ReadLine();
+            Console.Write("Street: ");
+            string intStreet = Console.ReadLine();
+            Console.Write("Building Number: ");
+            int intBuilding = int.Parse(Console.ReadLine());
+
+            InternationalShipment intShipment = new InternationalShipment(
+                intCode, intDesc, intWeight, intFee,
+                new DeliveryAddress(intCity, intStreet, intBuilding),
+                intCountry, intCustomsFee
+            );
+
+            if (center.AddShipment(stdShipment)) Console.WriteLine("Shipment Added Successfully.");
+            if (center.AddShipment(expShipment)) Console.WriteLine("Shipment Added Successfully.");
+            if (center.AddShipment(intShipment)) Console.WriteLine("Shipment Added Successfully.");
+
+            Console.WriteLine();
+            center.PrintAllShipments();
+
+            Console.WriteLine("\nEnter Tracking Code to Search:");
+            string searchCode = Console.ReadLine();
+            Shipment found = center[searchCode];
+            if (found != null)
+            {
+                Console.WriteLine($"Found: {found.TrackingCode} - {found.Description}");
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            Console.WriteLine("\nEnter Tracking Code to Remove:");
+            string removeCode = Console.ReadLine();
+            if (center.RemoveShipment(removeCode))
+            {
+                Console.WriteLine("Shipment Removed Successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Remaining Shipments");
+            Console.WriteLine("==========================================");
+            for (int i = 0; i < 20; i++)
+            {
+                if (center[i] != null)
+                {
+                    Console.WriteLine($"Tracking Code: {center[i].TrackingCode}");
+                }
+            }
+        
+            #endregion
+}
     }
 }
